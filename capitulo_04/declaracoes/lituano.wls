@@ -1,0 +1,17 @@
+ClearAll[c, r, d, a, n, lam, win, check];
+check[name_, v_] := If[!TrueQ[v], Print[{"FAIL", name, v}]; Exit[1], Print[{"PASS", name}]];
+pg = {r, r + d, a, d, c + r + a, c + r + d, c, c + d};
+pb = {r + lam n, r + d, a, d, c + r + a, c + r + d, c + lam n, c + d};
+tt = {n, d, r + lam a, r + d, c + lam a, c + d, c + r + n, c + r + d};
+win[costs_, index_] := And @@ Thread[costs[[index]] < Delete[costs, index]];
+domain = c >= 0 && r >= 0 && d >= 0 && a >= 0 && n >= 0 && lam >= 0;
+region = 0 < c && c < d && c < r && d < a && d < n && d < c + lam n && d < c + lam a;
+all = win[pg, 7] && win[pb, 4] && win[tt, 2];
+check["sete_condicoes_iff_21_margens", Reduce[domain && Xor[all, region], {c, r, d, a, n, lam}, Reals] === False];
+check["par_PG_PB_zero", Reduce[(domain && win[pg, 7] && win[pb, 4]) /. lam -> 0, {c, r, d, a, n}, Reals] === False];
+check["par_PG_TT_zero", Reduce[(domain && win[pg, 7] && win[tt, 2]) /. lam -> 0, {c, r, d, a, n}, Reals] === False];
+check["PG_isolado", win[pg, 7] /. {c -> 1, r -> 3, d -> 2, a -> 4, n -> 4, lam -> 0}];
+check["PB_TT_isolados", (win[pb, 4] && win[tt, 2]) /. {c -> 2, r -> 3, d -> 1, a -> 4, n -> 4, lam -> 0}];
+check["testemunha_conjunta", all /. {c -> 1, r -> 4, d -> 2, a -> 16, n -> 16, lam -> 1/8}];
+check["sem_cota_positiva_lambda", FullSimplify[region /. {c -> 1, r -> 3, d -> 2, a -> 2 + 2/lam, n -> 2 + 2/lam}, lam > 0]];
+Exit[0];

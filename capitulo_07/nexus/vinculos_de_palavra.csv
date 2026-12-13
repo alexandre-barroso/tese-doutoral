@@ -1,0 +1,10 @@
+measure,count
+clips,500
+clips_with_indexed_alignment,239
+recognized_words,10816
+graph_pairs,8509
+character_pairs,4575
+shared_pairs,4575
+shared_pairs_matching_times,4575
+clips_with_links_without_indexed_alignment,181
+pairs_without_indexed_alignment,3934

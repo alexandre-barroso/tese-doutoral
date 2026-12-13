@@ -1,0 +1,75 @@
+ClearAll[check,checks,generate,readState,cf,surface,Absent];
+checks=0;
+check[label_,value_]:=If[TrueQ[value],checks++,Print[InputForm[{"FAIL",label,value}]];Exit[1]];
+data=Rest[Import[FileNameJoin[{DirectoryName[$InputFileName],"inputs_lardil.csv"}],"CSV",CharacterEncoding->"UTF-8"]];
+inputs=StringSplit[#[[2]]]&/@data;targets=StringSplit[#[[3]]]&/@data;
+vowels=StringSplit[data[[1,4]]];nonapical=StringSplit[data[[1,5]]];
+modes=<|"D"->{True,True},"R"->{False,False},"L"->{True,False},"T"->{False,True}|>;
+generate[ref_]:=Tuples[If[MemberQ[Join[vowels,nonapical],#],{#,Absent},{#}]&/@ref];
+surface[state_]:=DeleteCases[state,Absent];
+readState[state_,q_,rule_,mode_]:=Module[{previous,next,second,left,right,cl,cr,active,pressure,subject},
+ previous=Select[Range[q-1],MemberQ[vowels,state[[#]]]&];
+ second=If[Length[previous]>=2,previous[[-2]],0];
+ next=SelectFirst[Range[q+1,Length[state]],state[[#]]=!=Absent&,0];
+ left=If[rule==="A",second>0,True];right=next==0;
+ {cl,cr}=modes[mode];
+ active=MemberQ[If[rule==="A",vowels,nonapical],state[[q]]]&&left&&right;
+ pressure=state[[q]]=!=Absent&&(left||!cl)&&(right||!cr);
+ subject=Join[If[cl&&rule==="A",{second},{}],If[cr,{next},{}],{q}];
+ {active,pressure,subject}
+];
+cf[ref_,state_,modePair_,subjectMode_]:=Module[{out={},initial,registry,old,new,r,ret},
+ Do[
+ initial=Table[readState[ref,q,rule,modePair[[k]]],{q,Length[ref]}];
+ registry=Cases[initial,{True,True,s_}:>s];old=0;new=0;
+ Do[r=readState[state,q,rule,modePair[[k]]];ret=If[subjectMode,MemberQ[registry,r[[3]]],initial[[q,1]]&&initial[[q,2]]];
+ old+=Boole[r[[2]]&&ret];new+=Boole[r[[2]]&&!ret&&r[[1]]],{q,Length[ref]}];
+ out=Join[out,{old,new}],{k,2},{rule,{If[k==1,"A","K"]}}];
+ Join[out,Table[Count[MapThread[MemberQ[cls,#1]&&#2===Absent&,{ref,state}],True],{cls,{vowels,nonapical}}]]
+];
+cost[v_]:=v.{a,l a,k,l k,m,c};
+witness={1,l,2,2l,1/2,l(1-2l)/2};
+e=IdentityMatrix[6];
+limits={{e[[1]],2e[[5]],e[[5]]+e[[6]]},{e[[3]],e[[5]]+e[[6]],e[[2]]+2e[[6]]},{e[[1]],e[[5]]+e[[4]],2e[[5]]+e[[6]],e[[5]]+2e[[6]]+e[[2]]}};
+expectedGoals={e[[5]],e[[2]]+e[[6]],e[[5]]+e[[6]]+e[[2]]};
+marginVectors={};classMargins={};coverage=0;counts={};
+Do[
+ ref=inputs[[which]];states=generate[ref];eligible=Count[ref,x_/;MemberQ[Join[vowels,nonapical],x]];
+ check["generator/cardinality",Length[states]==2^eligible&&Length[DeleteDuplicates[states]]==Length[states]];
+ check["generator/choices",AllTrue[states,Function[s,And@@MapThread[If[MemberQ[Join[vowels,nonapical],#1],MemberQ[{#1,Absent},#2],#1===#2]&,{ref,s}]]]];
+ fiber=Select[Range[Length[states]],surface[states[[#]]]===targets[[which]]&];check["fiber/singleton",Length[fiber]==1];
+ Do[
+ goal=cf[ref,states[[First[fiber]]],pair,subjectMode];check["goal/cost",goal===expectedGoals[[which]]];
+ classes=ConstantArray[0,Length[limits[[which]]]];
+ Do[If[MemberQ[fiber,i],Continue[]];state=states[[i]];v=cf[ref,state,pair,subjectMode];
+ cls=Switch[which,1,If[Last[state]=!=Absent,1,If[v[[5]]>=2,2,3]],2,If[Last[state]=!=Absent,1,If[v[[5]]>0,2,3]],3,If[Last[state]=!=Absent,1,If[state[[-2]]=!=Absent,2,If[v[[5]]>=2,3,4]]]];
+ bound=limits[[which,cls]];check["class/componentwise-bound",Min[v-bound]>=0];classes[[cls]]++;coverage++;
+ AppendTo[marginVectors,v-goal],{i,Length[states]}];
+ check["classes/exhaustion",Total[classes]==Length[states]-1&&Min[classes]>0];
+ classMargins=Join[classMargins,Expand[(#-goal).witness]&/@limits[[which]]];
+ If[pair==={"R","R"}&&subjectMode,AppendTo[counts,classes]],
+ {pair,Flatten[Table[{aa,kk},{aa,{"R","T"}},{kk,Keys[modes]}],1]},{subjectMode,{False,True}}];
+ Null,{which,3}];
+check["coverage/three-products",Length[generate[inputs[[1]]]]==32&&Length[generate[inputs[[2]]]]==32&&Length[generate[inputs[[3]]]]==256&&coverage==5072];
+check["coverage/classes",counts==={{16,12,3},{16,14,1},{128,64,56,7}}];
+necessaryVectors={{0,-1,0,0,1,0},{1,-1,0,0,-1,0},{0,-1,0,1,0,-1}};
+Do[
+ ref=inputs[[2]];target=ReplacePart[ref,7->Absent];rival=ReplacePart[ref,{6->Absent,7->Absent}];
+ first=cf[ref,rival,pair,subjectMode]-cf[ref,target,pair,subjectMode];
+ ref=inputs[[3]];target=ReplacePart[ref,{7->Absent,8->Absent}];
+ second=cf[ref,ReplacePart[ref,7->Absent],pair,subjectMode]-cf[ref,target,pair,subjectMode];
+ third=cf[ref,ReplacePart[ref,8->Absent],pair,subjectMode]-cf[ref,target,pair,subjectMode];
+ check["necessary/reconstructed-rivals",{first,second,third}===necessaryVectors&&AllTrue[necessaryVectors,MemberQ[marginVectors,#]&]],
+ {pair,Flatten[Table[{aa,kk},{aa,{"R","T"}},{kk,Keys[modes]}],1]},{subjectMode,{False,True}}];
+polynomials=DeleteDuplicates[Expand[#.witness]&/@marginVectors];
+check["witness/nonnegative",Resolve[ForAll[l,Implies[0<l<1/2,And@@Thread[{1,2,1/2,l(1-2l)/2}>=0]]],Reals]];
+check["sufficiency/all-generated-candidates",Resolve[ForAll[l,Implies[0<l<1/2,And@@Thread[polynomials>0]]],Reals]];
+check["sufficiency/class-margins",Resolve[ForAll[l,Implies[0<l<1/2,And@@Thread[DeleteDuplicates[classMargins]>0]]],Reals]];
+necessity=Resolve[ForAll[{l,a,k,m,c},Implies[0<=l<=1&&a>=0&&k>=0&&m>=0&&c>=0&&And@@((cost[#]>0)&/@necessaryVectors),0<l<1/2]],Reals];
+check["necessity/all-nonnegative-weights",necessity];
+check["projection/necessary-system",Resolve[ForAll[l,Equivalent[Exists[{a,k,m,c},0<=l<=1&&a>=0&&k>=0&&m>=0&&c>=0&&And@@((cost[#]>0)&/@necessaryVectors)],0<l<1/2]],Reals]];
+check["certificate/polynomial-identity",Expand[A+B l+C l^2-(A(1-2l)^2+(4A+B)l(1-2l)+(4A+2B+C)l^2)]===0];
+check["control/zero-margin",Resolve[ForAll[l,Implies[0<l<1/2,0>0]],Reals]===False];
+check["control/reversed-margin",Resolve[ForAll[l,Implies[0<l<1/2,-l>0]],Reals]===False];
+Print[InputForm[<|"status"->"PASS","kernel"->$Version,"checks"->checks,"generated_candidates"->320,"covered_incorrect_comparisons"->coverage,"classes"->counts,"distinct_margin_polynomials"->Length[polynomials],"projection"->"0 < lambda < 1/2"|>]];
+Exit[0];

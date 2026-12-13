@@ -1,0 +1,13 @@
+ClearAll[check, checks, f0, b0, g0, h0, k0, z0, w0, m0, d0, i0, x0, y0, v0, ma, mb, mc, zz, cc, hh];
+checks = {};
+check[name_, value_] := If[TrueQ[value], AppendTo[checks, <|"label" -> name, "status" -> "PASS"|>], Print[InputForm[<|"label" -> name, "status" -> "FAIL", "obtained" -> value|>]]; Exit[1]];
+Print[InputForm[<|"kernel" -> $Version, "system" -> $SystemID|>]];
+check["normalizacao/fator-comum", FullSimplify[(hh ma)/(hh zz) == ma/zz, Element[{hh, ma, zz}, Reals] && hh > 0 && zz > 0]];
+check["normalizacao/suficiencia-razao-dos-divisores", FullSimplify[ma/zz == mb/cc, Element[{ma, mb, zz, cc}, Reals] && zz > 0 && cc > 0 && mb == (cc/zz) ma]];
+check["normalizacao/soma-finita", FullSimplify[ma/(ma + mb + mc) + mb/(ma + mb + mc) + mc/(ma + mb + mc) == 1, Element[{ma, mb, mc}, Reals] && ma > 0 && mb > 0 && mc > 0]];
+check["fusao/custo-comum", FullSimplify[ma Exp[-cc/zz] + mb Exp[-cc/zz] == (ma + mb) Exp[-cc/zz], Element[{ma, mb, cc, zz}, Reals] && zz > 0]];
+check["normalizacao/gauge-custo", FullSimplify[Exp[-(cc + hh)/zz]/(Exp[-hh/zz] ma) == Exp[-cc/zz]/ma, Element[{cc, hh, zz, ma}, Reals] && zz > 0 && ma > 0]];
+check["eq:reducao-gramatica/curvatura", FullSimplify[D[Log[1 + Exp[-2 w0]] + w0, {w0, 2}] == 4 Exp[-2 w0]/(1 + Exp[-2 w0])^2, Element[w0, Reals]]];
+check["eq:reducao-gramatica/curvatura-positiva", FullSimplify[4 Exp[-2 w0]/(1 + Exp[-2 w0])^2 > 0, Element[w0, Reals]]];
+Print[InputForm[<|"status" -> "PASS", "count" -> Length[checks], "checks" -> checks|>]];
+Exit[0];

@@ -1,0 +1,108 @@
+name = "msrV19"
+version = "0.1.0"
+defaultTargets = ["MSREquivalencia", "MSRRealizacao", "MSRFatoracaoTransporte", "MSRCompartilhamento", "MSRCertificados", "MSRCongruenciaContextual", "MSRRetencao", "MSRHerancaSaturacao", "MSRComposicaoMinimos", "Suficiencia", "SelecaoCompleta", "MSRProbabilidadeFinita", "MSRInformacao", "MSRReponderacao", "MSRInformacaoBinaria", "MSRContinuacao", "CompartilhamentoUniversal", "MSRSelecaoNormal", "MSROrdemKernel", "MSRContracao"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "905b95818eb32af7874a58b427f50c1711a5e96c"
+
+[[lean_lib]]
+name = "MSREquivalencia"
+srcDir = "capitulo_03/equivalencia"
+roots = ["MSREquivalencia"]
+
+[[lean_lib]]
+name = "MSRRealizacao"
+srcDir = "capitulo_03/equivalencia"
+roots = ["MSRRealizacao"]
+
+[[lean_lib]]
+name = "MSRFatoracaoTransporte"
+srcDir = "capitulo_03/equivalencia"
+roots = ["MSRFatoracaoTransporte"]
+
+[[lean_lib]]
+name = "MSRCompartilhamento"
+srcDir = "capitulo_03/equivalencia"
+roots = ["MSRCompartilhamento"]
+
+[[lean_lib]]
+name = "MSRCertificados"
+srcDir = "capitulo_03/equivalencia"
+roots = ["MSRCertificados"]
+
+[[lean_lib]]
+name = "MSRCongruenciaContextual"
+srcDir = "capitulo_03/equivalencia"
+roots = ["MSRCongruenciaContextual"]
+
+[[lean_lib]]
+name = "MSRRetencao"
+srcDir = "capitulo_04/declaracoes"
+roots = ["MSRRetencao"]
+
+[[lean_lib]]
+name = "MSRHerancaSaturacao"
+srcDir = "capitulo_04/declaracoes"
+roots = ["MSRHerancaSaturacao"]
+
+[[lean_lib]]
+name = "MSRComposicaoMinimos"
+srcDir = "capitulo_04/declaracoes"
+roots = ["MSRComposicaoMinimos"]
+
+[[lean_lib]]
+name = "Suficiencia"
+srcDir = "capitulo_04/declaracoes"
+roots = ["Suficiencia"]
+
+[[lean_lib]]
+name = "SelecaoCompleta"
+srcDir = "capitulo_05/selecao_completa"
+roots = ["SelecaoCompleta"]
+
+[[lean_lib]]
+name = "MSRProbabilidadeFinita"
+srcDir = "capitulo_05/normalizacao"
+roots = ["MSRProbabilidadeFinita"]
+
+[[lean_lib]]
+name = "MSRInformacao"
+srcDir = "capitulo_07/informacao"
+roots = ["MSRInformacao"]
+
+[[lean_lib]]
+name = "MSRReponderacao"
+srcDir = "capitulo_05/continuo"
+roots = ["MSRReponderacao"]
+
+[[lean_lib]]
+name = "MSRInformacaoBinaria"
+srcDir = "capitulo_05/continuo"
+roots = ["MSRInformacaoBinaria"]
+
+[[lean_lib]]
+name = "MSRContinuacao"
+srcDir = "capitulo_05/continuo"
+roots = ["MSRContinuacao"]
+
+[[lean_lib]]
+name = "CompartilhamentoUniversal"
+srcDir = "capitulo_05/finlandes"
+roots = ["CompartilhamentoUniversal"]
+
+[[lean_lib]]
+name = "MSRSelecaoNormal"
+srcDir = "capitulo_05/selecao_radial"
+roots = ["MSRSelecaoNormal"]
+
+[[lean_lib]]
+name = "MSROrdemKernel"
+srcDir = "capitulo_05/continuo"
+roots = ["MSROrdemKernel"]
+
+[[lean_lib]]
+name = "MSRContracao"
+srcDir = "capitulo_05/continuo"
+roots = ["MSRContracao"]

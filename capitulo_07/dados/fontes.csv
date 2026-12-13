@@ -1,0 +1,8 @@
+familia,fonte,versao_recorte,operacao,limite
+reponderacao_tonal,ParlaSpeech-RS; estado relacional reproduzido do projeto,D447 2026-11-30; 2073 ocorrencias; base e dispersao fixas,seis colunas numericas/grupo; estatisticas racionais e certificado congelados,certificado das duas seccoes; sem nova extracao ou ajuste
+substituicao_tonal,ParlaSpeech-RS; resultado H historico do projeto,D447 2026-11-30; treino9900/avaliacao2073,modelo e controles construidos; resumo historico CSV,comparacao finita exploratoria; sem nova inferencia
+transferencia_lexical,ParlaSpeech-RS; conjuntos A/B do projeto,D447 2026-11-30; resultado exploratorio exposto,modelo historico; controles construidos; comparacao agregada CSV,nao recalibrar/ajustar dados reais; sem inferencia populacional
+nexus,ParlaSpeech-RS; tabelas congeladas do projeto,recorte textual175pessoas/525561tokens; vogais e ganhos50pessoas/1108alvos,TSV historicos convertidos a CSV; consumidores de somas/decisoes,"sem corpus HDF5, reamostragem ou ajuste novo"
+uigur,Mayer2025uyghurCorpusData; particoes de reanalise do projeto,PARTICOES_UIGUR_METADADOS historico; cinco dobras,contagens e formula armazenadas em CSV,metadados; nao sao novas previsoes ou escores
+escores_lexicais,ParlaSpeech-RS; exportacao primaria congelada do projeto,D447 2026-11-30; 45380ocorrencias/324pessoas/3496formas,scores sem nomes/texto/tempo; oito medias e perdas por pessoa recomputadas,referencia identica ao RESULTADO original; semfit/MC/inferencia
+escores_tonais,ParlaSpeech-RS; exportacao horizontal/ajuste congelada,D447 2026-11-30; 2073ocorrencias/gruposC-D,escores e pesos congelados; perdas e cinco ganhos recomputados,rotulos neutros bijetivos; negativo preservado; semfit

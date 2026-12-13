@@ -1,0 +1,21 @@
+no,pai,chave,tipo,valor
+0,,,mapa,
+1,0,modes,inteiro,16
+2,0,inputs,inteiro,3
+3,0,records,inteiro,5120
+4,0,native_coefficient_pairs,inteiro,40960
+5,0,subject_changed_records,inteiro,256
+6,0,fibers,lista,
+7,6,0,lista,
+8,7,0,inteiro,1
+9,6,1,lista,
+10,9,0,inteiro,1
+11,6,2,lista,
+12,11,0,inteiro,3
+13,0,R4_cycle,lista,
+14,13,0,texto,APO creates KDEL at origin6
+15,13,1,texto,KDEL creates APO at origin5 with three remaining vowels
+16,0,source,texto,frischoffRasin2026absenceCruciallySimultaneous
+17,0,source_pages,lista,
+18,17,0,inteiro,13
+19,17,1,inteiro,14

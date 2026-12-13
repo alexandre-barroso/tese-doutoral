@@ -1,0 +1,8 @@
+no,pai,chave,tipo,valor
+0,,,mapa,
+1,0,patterns,inteiro,21
+2,0,assignments,inteiro,300
+3,0,candidate_rows,inteiro,3888
+4,0,coefficient_pairs,inteiro,36288
+5,0,current_reader_and_subject_key_checks,inteiro,32816
+6,0,subject_changed_rows,inteiro,8

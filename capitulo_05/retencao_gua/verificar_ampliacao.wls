@@ -1,0 +1,16 @@
+ClearAll[check,count,l,A,B,F,T,R,w,a,p,c];
+count=0;
+check[name_,value_]:=If[TrueQ[value],count++,Print[InputForm[{"FAIL",name,value}]];Exit[1]];
+check["affine/decomposition",Expand[A+B l-(A(1-2l)+(2A+B)l)]===0];
+check["affine/strict-half-open",Resolve[ForAll[{A,B,l},Implies[A>0&&2A+B>=0&&0<=l<1/2,A+B l>0]],Reals]];
+check["pruning/nonnegative-remainder",Resolve[ForAll[{F,T,R},Implies[F-T>0&&R>=0,F+R-T>0]],Reals]];
+check["marking/boolean-cost",Resolve[ForAll[{w,a,p,c,l},Implies[w>=0&&0<=a<=1&&p>=0&&c>=0&&l>=0,w(a p+l(1-a)c p)>=0]],Reals]];
+check["witness/weights",Resolve[ForAll[l,Implies[0<=l<1/2,And@@Thread[{3-4l,1,1-2l,2-2l,2,4,4,4,4}>=0]]],Reals]];
+check["fixed-point/weights",Min[{20,1,1,2,4,8,8,24,1}]>0&&1/8>=0];
+check["tree/child-count",FullSimplify[13*13^n==13^(n+1),Element[n,Integers]&&n>=0]];
+check["necessity/sum",Expand[(a-l w)+((1-l)w-a)-(1-2l)w]===0];
+check["necessity/nonnegative-weights",Resolve[ForAll[{a,w,l},Implies[a>=0&&w>=0&&l>=0&&a-l w>0&&(1-l)w-a>0,0<=l<1/2]],Reals]];
+check["control/zero-cannot-prune",Resolve[ForAll[l,Implies[0<=l<1/2,0>0]],Reals]===False];
+check["control/negative-endpoint",Resolve[ForAll[l,Implies[0<=l<1/2,1-3l>0]],Reals]===False];
+Print[InputForm[<|"status"->"PASS","kernel"->$Version,"checks"->count,"scope"->"universal algebraic lemmas for independently checked finite prefix-tree certificates; not enumeration or a replacement for the Python tree"|>]];
+Exit[0];
